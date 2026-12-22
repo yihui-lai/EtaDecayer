@@ -249,6 +249,20 @@ TEST_CASE("EtaDecayer forced parents per event", s_tag) {
   }
 }
 
+TEST_CASE("EtaDecayer parent with an inconsistent four-momentum", s_tag) {
+  // E < |p|, as in rare broken events, which Pythia8::Pythia::check() rejects after the decays
+  auto pythia = makePythia(commands(221, "2mu2e"));
+  EtaDecayer decayer(pythia.get(), &pythia->settings);
+  const double M = pythia->particleData.m0(221);
+  std::vector<int> id = {221};
+  std::vector<double> m = {M};
+  std::vector<Pythia8::Vec4> p = {Pythia8::Vec4(1.08, 0., 341.36, std::sqrt(1.08 * 1.08 + 341.36 * 341.36 - 0.62))};
+  Pythia8::Event dummy;
+  REQUIRE(decayer.decay(id, m, p, 0, dummy));
+  REQUIRE(id.size() == 5);
+  REQUIRE(std::abs((p[1] + p[2] + p[3] + p[4]).mCalc() - M) < 1e-6);
+}
+
 TEST_CASE("EtaDecayer configuration errors", s_tag) {
   SECTION("disabled decayer does nothing") {
     auto pythia = makePythia({});

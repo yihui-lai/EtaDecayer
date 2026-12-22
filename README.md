@@ -79,7 +79,7 @@ If Catch2 is not found, only `etatest` is built.
 
 At run time Pythia reads its data files from the directory in `PYTHIA8DATA`. LCG views set this variable. Otherwise, set it with `export PYTHIA8DATA=$(pythia8-config --xmldoc)`; `run_checks.sh` does this itself when the variable is unset.
 
-`run_checks.sh` runs the unit tests (197 457 assertions). It then runs `etatest` for each of the 22 mode and parent combinations, once with every parent forced and once with one per event. Each run checks the final state of every forced decay and momentum conservation. The script prints `PASS` or `FAIL` for each run and exits with a non-zero status if any run fails.
+`run_checks.sh` runs the unit tests (197 460 assertions). It then runs `etatest` for each of the 22 mode and parent combinations, once with every parent forced and once with one per event. Each run checks the final state of every forced decay and momentum conservation. The script prints `PASS` or `FAIL` for each run and exits with a non-zero status if any run fails.
 
 To run a single mode:
 

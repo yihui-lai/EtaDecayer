@@ -234,7 +234,9 @@ bool EtaDecayer::decay(std::vector<int>& idProd,
     return false;
 
   const auto& p = pProd.front();
-  const TLorentzVector parent(p.px(), p.py(), p.pz(), p.e());
+  // recorded mass: in rare broken events, rejected later by Pythia's own check, E^2 - p^2 of the parent can be negative
+  TLorentzVector parent;
+  parent.SetXYZM(p.px(), p.py(), p.pz(), mProd.front());
   if (parent.M() <= threshold_)
     throw Exception("EtaDecayer") << "parent mass " << parent.M() << " GeV is below the decay threshold "
                                   << threshold_ << " GeV";
